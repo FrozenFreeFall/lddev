@@ -1,6 +1,6 @@
 // 网站公开内容在这里维护。video 留空时展示截图。
 export const site = {
-  "name": "海南本地开发者",
+  "name": "八位一组软件开发工作室",
   "email": "356752238@qq.com",
   "phone": "13278916767",
   "wechat": "hailong78916767"

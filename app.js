@@ -107,14 +107,14 @@ function mountGallery(project, target, startIndex = 0) {
   draw();
 }
 
-function mountMedia(project) {
+function mountMedia(project, startIndex) {
   dialog.scrollTop = 0;
   stopTour();
   currentMediaCleanup?.();
   currentMediaCleanup = undefined;
   const target = $('.dialog-hero');
   const media = selectMedia(project);
-  if (media.type !== 'video') return mountGallery(project, target);
+  if (Number.isInteger(startIndex) || media.type !== 'video') return mountGallery(project, target, startIndex);
   target.innerHTML = `<div class="video-container"><video controls playsinline preload="metadata"${project.cover ? ` poster="./${escapeHTML(project.cover)}"` : ''}><source src="./${escapeHTML(media.src)}"><p>此浏览器暂不支持视频播放。</p></video><p class="video-fallback">项目演示视频${project.images?.length ? ` · <button type="button">查看全部图片（${project.images.length}）↗</button>` : ''}</p>${imageGroupMarkup(project)}</div>`;
   const fallback = () => mountGallery(project, target);
   target.querySelector('.video-fallback button')?.addEventListener('click', fallback);
@@ -149,7 +149,7 @@ function openProject(id, trigger) {
   if (!project) return;
   lastTrigger = trigger;
   $('#dialog-content').innerHTML = `<div class="dialog-hero ${escapeHTML(id)}"></div><div class="dialog-body"><p class="dialog-eyebrow">PROJECT / ${escapeHTML(project.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(project.title)}</h2><p class="dialog-intro">${escapeHTML(project.description)}</p><div class="dialog-meta">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div>${workflowMarkup(project)}<div class="dialog-features">${project.features.map((feature,index)=>`<article><span>0${index+1}</span><h3>${escapeHTML(feature.title)}</h3><p>${escapeHTML(feature.text)}</p></article>`).join('')}</div><p class="dialog-note">${escapeHTML(project.note)}</p><div class="dialog-footer"><span>想做类似的产品？从你的业务场景聊起。</span><a class="button button-dark dialog-contact" href="#contact">聊聊我的项目 <span aria-hidden="true">↗</span></a></div></div>`;
-  mountMedia(project);
+  mountMedia(project, Number(trigger.dataset.galleryIndex));
   dialog.showModal();
   dialog.scrollTop = 0;
   document.body.classList.add('modal-open');
@@ -178,7 +178,7 @@ dialog.addEventListener('click', event=>{
     closeDialog();
   }
 });
-grid.addEventListener('click',event=>{
+document.addEventListener('click',event=>{
   const trigger = event.target.closest('[data-project]');
   if (trigger) openProject(trigger.dataset.project, trigger);
 });
