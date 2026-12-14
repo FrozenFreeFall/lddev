@@ -1,5 +1,6 @@
 export function filterProjects(projects, category = 'all') {
-  return category === 'all' ? [...projects] : projects.filter(project => project.category === category);
+  if (category === 'all') return [...projects];
+  return projects.filter(project => project.category === category || project.additionalCategories?.includes(category));
 }
 
 export function selectMedia(project) {

@@ -8,6 +8,112 @@ export const site = {
 
 export const projects = [
   {
+    "id": "moye",
+    "recent": true,
+    "category": "desktop",
+    "categoryLabel": "桌面软件 · Markdown 编辑器",
+    "title": "墨页",
+    "subtitle": "用 Markdown 写作，直接编辑表格。",
+    "description": "墨页把文件目录、章节大纲和正文放在同一扇窗口里。编辑时，当前行显示 Markdown 标记，移开光标就能看到排版效果。写完可以切到阅读模式检查全文，再导出 PDF 或 HTML。",
+    "tech": ["Windows", "Python", "PySide6"],
+    "link": { "url": "https://github.com/FrozenFreeFall/moye_makrdown", "label": "在 GitHub 查看墨页" },
+    "cover": "assets/cases/moye-editor.png",
+    "images": ["assets/cases/moye-editor.png", "assets/cases/moye-table.png"],
+    "captions": ["编辑文稿 · 章节大纲与任务清单", "表格编辑 · 调整列对齐和行列布局"],
+    "galleryNote": "墨页桌面版截图",
+    "features": [
+      { "title": "随写随看", "text": "编辑、源码和阅读三种模式随时切换。切换到源码后，还可以撤销之前的编辑。" },
+      { "title": "直接编辑表格", "text": "点击单元格输入，按 Tab 移到下一格。用工具栏增删行列、调整对齐方式。" },
+      { "title": "整理与分享", "text": "从大纲跳到指定章节，导出时将文稿中的本地图片一并嵌入 PDF 或 HTML。" }
+    ],
+    "note": "文稿以普通文本保存在本机，写作和导出都可离线完成。"
+  },
+  {
+    "id": "hajimi",
+    "recent": true,
+    "category": "web",
+    "categoryLabel": "网页应用 · 图形化编程",
+    "title": "哈基米儿童编程",
+    "subtitle": "拼搭积木，让小动物开一场音乐会。",
+    "description": "孩子可以先运行《森林音乐会》，再给小猫换个动作、加一段旋律。把彩色积木拼成脚本，点击绿旗就能在右侧舞台上看到角色如何配合。",
+    "tech": ["JavaScript", "积木编程", "单步调试"],
+    "link": { "url": "https://frozenfreefall.github.io/hajimi-Children-s-programming/", "label": "在线体验哈基米" },
+    "cover": "assets/cases/hajimi-studio.png",
+    "images": ["assets/cases/hajimi-studio.png"],
+    "captions": ["森林音乐会 · 积木、脚本与角色舞台"],
+    "galleryNote": "哈基米儿童编程界面",
+    "features": [
+      { "title": "从示例开始", "text": "运行并改编 7 个示例作品，在 8 个寻宝关卡中练习顺序、循环和条件判断。" },
+      { "title": "编排角色和声音", "text": "用像素画板画角色，用小钢琴录旋律，再通过按键、点击或广播让角色互动。" },
+      { "title": "一步步找问题", "text": "单步运行时，编辑器会高亮当前积木，方便对照舞台上的变化调整脚本。" }
+    ],
+    "note": "作品自动保存在本地，也能导出为文件，之后再导入继续创作。"
+  },
+  {
+    "id": "qinghui",
+    "recent": true,
+    "category": "desktop",
+    "categoryLabel": "桌面软件 · 手绘白板",
+    "title": "轻绘白板",
+    "subtitle": "画流程图，连线跟着节点移动。",
+    "description": "从产品上线流程、读书笔记或 UML 模板开始，双击图形就能改文字。调整布局时，箭头会跟随相连的节点。可以保留整张画板继续编辑，也能只导出选中的部分。",
+    "tech": ["Windows", "Python", "PySide6"],
+    "link": { "url": "https://github.com/FrozenFreeFall/qinghui_draw", "label": "在 GitHub 查看轻绘白板" },
+    "cover": "assets/cases/qinghui-canvas.png",
+    "images": [
+      "assets/cases/qinghui-canvas.png",
+      "assets/cases/qinghui-templates.png",
+      "assets/cases/qinghui-class.png",
+      "assets/cases/qinghui-text.png",
+      "assets/cases/qinghui-pressure.png"
+    ],
+    "captions": [
+      "产品上线流程 · 测试与发布分支",
+      "模板库 · 六种 UML 图",
+      "订单领域模型 · 编辑类之间的关系",
+      "形状内编辑文字 · 字体与对齐方式",
+      "画笔 · 等宽与压感笔迹对比"
+    ],
+    "galleryNote": "轻绘白板桌面版截图",
+    "features": [
+      { "title": "套用模板", "text": "插入流程图、看板或 UML 示例，按实际业务修改节点和连接关系。" },
+      { "title": "手写标注", "text": "用手写笔的压力控制笔迹粗细，也可以用鼠标通过移动速度模拟压感。" },
+      { "title": "按需导出", "text": "导出整张画板或选区为 PNG、SVG，支持透明背景，隐藏网格和工具栏。" }
+    ],
+    "note": "无需账号即可离线使用，画板以可编辑的 .excalidraw 文件保存在本机。"
+  },
+  {
+    "id": "xiaoman",
+    "recent": true,
+    "category": "app",
+    "additionalCategories": ["desktop"],
+    "categoryLabel": "跨平台应用 · Android / Windows / Linux",
+    "title": "小满记账",
+    "subtitle": "离线记收支，查预算和半年趋势。",
+    "description": "小满记账是一款离线个人账本。手机上点加号就能记一笔，电脑上可以同时查看当月结余、预算和最近账单。点击统计图里的月份或分类，还能查到对应的明细。",
+    "tech": ["Kotlin Multiplatform", "Compose Multiplatform", "SQLite"],
+    "cover": "assets/cases/xiaoman-overview.png",
+    "images": [
+      "assets/cases/xiaoman-overview.png",
+      "assets/cases/xiaoman-compact.png",
+      "assets/cases/xiaoman-edit.png",
+      "assets/cases/xiaoman-report.png"
+    ],
+    "captions": [
+      "桌面总览 · 结余、预算与最近账单",
+      "窄屏总览 · 月度预算与最近账单",
+      "记一笔 · 金额、分类、日期与账户",
+      "收支统计 · 近半年趋势与分类占比"
+    ],
+    "galleryNote": "桌面与窄屏界面预览 · 测试数据",
+    "features": [
+      { "title": "分类记账", "text": "选择收入或支出，填写金额、账户和备注。补记往月账单后，自动跳转到对应月份。" },
+      { "title": "跟踪月度预算", "text": "按月设置支出预算，在总览里查看已用比例和剩余额度。" },
+      { "title": "从统计查明细", "text": "从分类占比进入账单，按账户筛选，也可以搜索备注、金额或日期。" }
+    ],
+    "note": "支持 Android、Windows 和 Linux。每台设备独立保存账本，无需登录，设备之间不会自动同步。"
+  },
+  {
     "id": "translation",
     "category": "extension",
     "categoryLabel": "浏览器插件 · 双语翻译",

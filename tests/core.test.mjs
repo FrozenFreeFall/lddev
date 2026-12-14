@@ -9,6 +9,15 @@ test('分类只返回所属项目，全部保留顺序，未知分类为空', ()
   assert.deepEqual(filterProjects(projects, 'unknown'), []);
 });
 
+test('跨平台项目能按任一所属平台筛选，全部项目只显示一次', () => {
+  const ledger = {id:'ledger', category:'app', additionalCategories:['desktop']};
+  const editor = {id:'editor', category:'desktop'};
+  const projects = [ledger, editor];
+  assert.deepEqual(filterProjects(projects, 'app'), [ledger]);
+  assert.deepEqual(filterProjects(projects, 'desktop'), [ledger, editor]);
+  assert.deepEqual(filterProjects(projects), projects);
+});
+
 test('只有配置了视频才选择视频，否则回退截图或示意', () => {
   assert.deepEqual(selectMedia({video:'assets/videos/demo.mp4', images:['a.webp']}), {type:'video', src:'assets/videos/demo.mp4'});
   assert.deepEqual(selectMedia({images:['a.webp']}), {type:'gallery', images:['a.webp']});

@@ -24,6 +24,18 @@ function coverMarkup(project) {
   return project.cover ? `<img src="./${escapeHTML(project.cover)}" alt="${escapeHTML(project.coverCaption || project.captions?.[0] || project.title)}" loading="lazy" width="960" height="600">` : illustration(project.id);
 }
 
+function renderRecentProjects() {
+  const recent = projects.filter(project => project.recent);
+  if (!recent.length) return;
+  $('.recent-grid').innerHTML = recent.map(project => `
+    <button class="recent-card" type="button" data-project="${escapeHTML(project.id)}" aria-haspopup="dialog">
+      <span class="recent-cover ${escapeHTML(project.id)}">${coverMarkup(project)}</span>
+      <span class="recent-title">${escapeHTML(project.title)}<span aria-hidden="true">↗</span></span>
+      <span class="recent-description">${escapeHTML(project.subtitle)}</span>
+    </button>`).join('');
+  $('.recent-projects').hidden = false;
+}
+
 function renderProjects(category = 'all') {
   const visible = filterProjects(projects, category);
   grid.innerHTML = visible.map((project,index) => `<article class="project-card${category === 'all' && index < 4 ? ' featured' : ''}"><button type="button" data-project="${escapeHTML(project.id)}" aria-label="查看${escapeHTML(project.title)}案例详情"><div class="project-art ${escapeHTML(project.id)}">${coverMarkup(project)}<span class="art-category">${escapeHTML(project.categoryLabel)}</span><span class="art-badge"><span class="play-icon" aria-hidden="true">${project.video ? '▶' : '↗'}</span>${project.video ? '播放演示' : '查看案例'}</span></div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p>${escapeHTML(project.subtitle)}</p><div class="project-tech">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div></button></article>`).join('');
@@ -148,7 +160,22 @@ function openProject(id, trigger) {
   const project = projects.find(item=>item.id === id);
   if (!project) return;
   lastTrigger = trigger;
-  $('#dialog-content').innerHTML = `<div class="dialog-hero ${escapeHTML(id)}"></div><div class="dialog-body"><p class="dialog-eyebrow">PROJECT / ${escapeHTML(project.categoryLabel)}</p><h2 id="dialog-title">${escapeHTML(project.title)}</h2><p class="dialog-intro">${escapeHTML(project.description)}</p><div class="dialog-meta">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div>${workflowMarkup(project)}<div class="dialog-features">${project.features.map((feature,index)=>`<article><span>0${index+1}</span><h3>${escapeHTML(feature.title)}</h3><p>${escapeHTML(feature.text)}</p></article>`).join('')}</div><p class="dialog-note">${escapeHTML(project.note)}</p><div class="dialog-footer"><span>想做类似的产品？从你的业务场景聊起。</span><a class="button button-dark dialog-contact" href="#contact">聊聊我的项目 <span aria-hidden="true">↗</span></a></div></div>`;
+  const link = project.link;
+  $('#dialog-content').innerHTML = `
+    <div class="dialog-hero ${escapeHTML(id)}"></div>
+    <div class="dialog-body">
+      <p class="dialog-eyebrow">PROJECT / ${escapeHTML(project.categoryLabel)}</p>
+      <div class="dialog-heading">
+        <h2 id="dialog-title">${escapeHTML(project.title)}</h2>
+        ${link ? `<a href="${escapeHTML(link.url)}" target="_blank" rel="noopener noreferrer">${escapeHTML(link.label)} <span aria-hidden="true">↗</span></a>` : ''}
+      </div>
+      <p class="dialog-intro">${escapeHTML(project.description)}</p>
+      <div class="dialog-meta">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div>
+      ${workflowMarkup(project)}
+      <div class="dialog-features">${project.features.map((feature,index)=>`<article><span>0${index+1}</span><h3>${escapeHTML(feature.title)}</h3><p>${escapeHTML(feature.text)}</p></article>`).join('')}</div>
+      <p class="dialog-note">${escapeHTML(project.note)}</p>
+      <div class="dialog-footer"><span>想做类似的产品？从你的业务场景聊起。</span><a class="button button-dark dialog-contact" href="#contact">聊聊我的项目 <span aria-hidden="true">↗</span></a></div>
+    </div>`;
   mountMedia(project, Number(trigger.dataset.galleryIndex));
   dialog.showModal();
   dialog.scrollTop = 0;
@@ -181,6 +208,14 @@ dialog.addEventListener('click', event=>{
 document.addEventListener('click',event=>{
   const trigger = event.target.closest('[data-project]');
   if (trigger) openProject(trigger.dataset.project, trigger);
+});
+$('[data-show-library]').addEventListener('click', () => {
+  const library = $('#case-library');
+  library.open = true;
+  const all = library.querySelector('[data-filter="all"]');
+  if (all.getAttribute('aria-pressed') !== 'true') all.click();
+  library.querySelector('summary').focus({preventScroll:true});
+  library.scrollIntoView({block:'start'});
 });
 $('.filters').addEventListener('click',event=>{
   const button = event.target.closest('[data-filter]');
@@ -219,7 +254,10 @@ $('[data-copy-wechat]').addEventListener('click',async()=>{
   }
 });
 $('#year').textContent = new Date().getFullYear();
-$('[data-project-count]').textContent = String(projects.length).padStart(2,'0');
+document.querySelectorAll('[data-project-count]').forEach(element => {
+  element.textContent = String(projects.length).padStart(2,'0');
+});
+renderRecentProjects();
 renderProjects();
 
 if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

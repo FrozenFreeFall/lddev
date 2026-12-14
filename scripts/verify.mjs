@@ -7,6 +7,12 @@ import { projects, site } from '../data.js';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const html = readFileSync(resolve(root,'index.html'),'utf8');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+const filters = [...html.matchAll(/data-filter="([^"]+)"/g)].map(match=>match[1]).filter(value=>value !== 'all');
+const categories = new Set(projects.flatMap(project=>[project.category, ...(project.additionalCategories || [])]));
+assert.deepEqual(new Set(filters), categories, '案例分类与页面筛选项必须一致');
+for (const match of html.matchAll(/data-project-count>(\d+)</g)) {
+  assert.equal(Number(match[1]), projects.length, '首页默认案例数需要与数据同步');
+}
 assert.equal(ids.length,new Set(ids).size,'HTML 存在重复 ID');
 assert.equal(projects.length,new Set(projects.map(project=>project.id)).size,'案例 ID 必须唯一');
 assert.ok(site.email && site.phone && site.wechat,'联系方式必须完整');
@@ -22,7 +28,10 @@ function checkPath(asset) {
 for (const match of html.matchAll(/(?:src|href)="(\.\/[^"]+)"/g)) checkPath(match[1]);
 for (const match of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(match[1]),`锚点不存在：${match[1]}`);
 for (const project of projects) {
-  assert.ok(['app','mini','fullstack','hardware','extension'].includes(project.category));
+  if (project.link) {
+    assert.equal(new URL(project.link.url).protocol, 'https:', project.id+' 的项目链接需使用 HTTPS');
+    assert.ok(project.link.label, project.id+' 缺少链接文案');
+  }
   assert.ok(project.title && project.description && project.note);
   assert.ok(project.features.length >= 3 && project.features.length <= 6,`${project.id} 需有三至六项功能说明`);
   assert.equal(project.images.length,project.captions.length,`${project.id} 图片和说明不匹配`);

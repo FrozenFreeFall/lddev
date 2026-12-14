@@ -2,6 +2,19 @@
 
 所有输出均为源项目素材或用户提供截图的副本，源项目未修改；JPEG 素材已按展示需要压缩。下列源路径相对于用户提供的对应项目根目录，不作为网页运行依赖。
 
+## 最近更新（2026-12-14）
+
+四个案例使用 12 张项目原始 PNG，保留原始尺寸，复制到 `assets/cases/`。每组第一张作为封面。
+
+| 案例 | 项目原图 | 网站文件 |
+| --- | --- | --- |
+| [墨页](https://github.com/FrozenFreeFall/moye_makrdown/tree/main/docs) | docs/界面预览.png、表格编辑预览.png | moye-editor.png、moye-table.png |
+| [哈基米儿童编程](https://github.com/FrozenFreeFall/hajimi-Children-s-programming) | 项目根目录的界面预览.png | hajimi-studio.png |
+| [轻绘白板](https://github.com/FrozenFreeFall/qinghui_draw/tree/main/docs) | docs/ 下的 canvas.png、uml-templates.png、uml-class.png、inline-text.png、brush-pressure.png | qinghui-canvas.png、qinghui-templates.png、qinghui-class.png、qinghui-text.png、qinghui-pressure.png |
+| 小满记账 | 记账软件跨平台/docs/ 下的 overview.png、compact.png、edit.png、report.png | xiaoman-overview.png、xiaoman-compact.png、xiaoman-edit.png、xiaoman-report.png |
+
+小满记账的预览图由桌面 Compose 测试渲染，使用独立的测试账本。窄屏图展示手机宽度下的布局。
+
 ## 网页翻译插件新增案例（2026-11-02）
 
 使用用户提供的 7 张 PNG 与 2 个 GIF 原文件，统一复制到 `assets/cases/`。GIF 保留动画，首页使用静态双语网页截图，详情按网页翻译、PDF 翻译、划词与词典、引擎设置分组；YouTube 双语翻译按用户提供的功能介绍列出。

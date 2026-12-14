@@ -1,6 +1,6 @@
 # 海南本地开发者
 
-可直接部署到 GitHub Pages 的静态项目展示网站，无框架、无需安装依赖。首页包括十二个案例、开发能力、合作流程、常见问题和联系方式。
+可直接部署到 GitHub Pages 的静态项目展示网站，无框架、无需安装依赖。首页包括最近更新、代表案例、完整案例库、开发能力、合作流程、常见问题和联系方式。
 
 ## 本地预览
 
@@ -41,7 +41,9 @@ python -m http.server 4173 --bind 127.0.0.1
 - `styles.css`：颜色、布局、动画与响应式样式；顶部 CSS 变量控制主配色。
 - `assets/cases/`：已经压缩的案例图片副本，不依赖原项目路径。
 
-新增案例时参照 `projects` 中的对象，分类使用 `mini`、`app`、`fullstack`、`extension` 或 `hardware`。首页项目数自动从数据计算。可选 `workflow` 展示业务流程，`features` 支持三至六项具体功能。图库支持 PNG/JPG 截图与 GIF 动图；可选 `galleryNote` 提供该案例的媒体说明，`imageGroups` 按场景分组。
+新增案例时参照 `projects` 中的对象，分类使用 `desktop`、`web`、`mini`、`app`、`fullstack`、`extension` 或 `hardware`。跨平台项目可用 `additionalCategories` 数组补充分类。首页自动计算项目数，修改数量时也要同步 `index.html` 的 `data-project-count` 默认值。
+
+设置 `recent: true` 的项目会按数组顺序出现在首页「最近更新」中。可选 `link` 对象包含 HTTPS 地址 `url` 和显示文字 `label`，用于在详情页提供源码或体验入口。可选 `workflow` 展示业务流程，`features` 支持三至六项具体功能。图库支持 PNG/JPG 截图与 GIF 动图，可选 `galleryNote` 提供该案例的媒体说明，`imageGroups` 按场景分组。
 
 ## 添加案例视频
 
@@ -64,6 +66,10 @@ video: 'assets/videos/launcher-demo.mp4',
 
 | 案例 | 当前展示素材 |
 | --- | --- |
+| 墨页 | 中文 Markdown 编辑界面与表格编辑器两张项目截图 |
+| 哈基米儿童编程 | 《森林音乐会》积木编程界面，附在线体验入口 |
+| 轻绘白板 | 流程图、UML 模板与类图、文字编辑和压感笔迹五张截图 |
+| 小满记账 | 桌面与窄屏布局的四张 Compose 渲染预览，使用测试数据 |
 | 网页翻译插件 | 用户提供的 7 张 PNG 截图与 2 个 GIF 动图，涵盖网页、PDF、划词翻译、英文词典与引擎设置 |
 | AI 采购报价整理系统 | 本地真实运行截图，含报价工作台、返单比价和成本模拟；示例数据 |
 | 青禾收银 | 项目保存的真实商品管理后台截图；演示环境 |
@@ -77,7 +83,7 @@ video: 'assets/videos/launcher-demo.mp4',
 | 邻里云 · 智慧物业服务 | 用户提供的六张小程序与 Web 管理后台演示环境截图；不作为真实交易证明 |
 | 天涯美石 | 设计稿与示例藏石素材，不是真机截图或真实运营证明 |
 
-首屏设备和数据卡片为 CSS 创意示意，已在页面上标明，不表示已有运营规模。图片来源详见 `docs/assets.md`。
+首屏使用邻里云演示环境的账单截图。图片来源详见 `docs/assets.md`。
 
 ## 检查与发布打包
 
@@ -91,4 +97,4 @@ node scripts/package.mjs
 
 `_site/` 是静态发布目录，已加入忽略规则。Actions 在干净工作区打包；本地反复打包会覆盖当前文件，若删除过源素材，应先清理旧 `_site` 再打包以免保留旧素材。
 
-目前仅完成本地制作与验证，尚未连接目标 GitHub 仓库或公开发布。
+本地打包不会触发发布。推送到 `main` 或 `master` 时，GitHub Actions 会运行 Pages 部署工作流。

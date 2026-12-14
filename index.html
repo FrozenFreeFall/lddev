@@ -55,7 +55,14 @@
     </section>
     <div class="platform-strip"><div class="container"><p>把技术，放进你的业务里</p><span><b aria-hidden="true">◎</b> 网站建设</span><span><b aria-hidden="true">▣</b> 微信小程序</span><span><b aria-hidden="true">▱</b> 电脑软件</span><span><b aria-hidden="true">⌘</b> APP 开发</span><span><b aria-hidden="true">⊞</b> 后台系统</span><span><b aria-hidden="true">⌁</b> 智能硬件</span></div></div>
 
-    <section class="work-section section container" id="work" aria-labelledby="work-title">
+    <section class="work-section section container" id="work" aria-label="项目案例">
+      <div class="recent-projects" hidden>
+        <div class="recent-heading">
+          <h2>最近更新</h2>
+          <button type="button" data-show-library aria-controls="case-library">查看全部 <span data-project-count>16</span> 个项目 <span aria-hidden="true">↓</span></button>
+        </div>
+        <div class="recent-grid"></div>
+      </div>
       <p class="work-label">代表案例</p>
       <div class="section-heading"><h2 id="work-title">客户遇到的问题，<span class="serif-accent">软件怎么解决？</span></h2></div>
       <div class="case-stories">
@@ -93,9 +100,20 @@
           </div>
         </article>
       </div>
-      <details class="case-library">
-        <summary><span>完整案例库 <small>共 <span data-project-count>12</span> 个项目</small></span></summary>
-        <div class="work-toolbar"><div class="filters" role="group" aria-label="按项目类型筛选"><button type="button" class="active" data-filter="all" aria-pressed="true">全部项目</button><button type="button" data-filter="mini" aria-pressed="false">微信小程序</button><button type="button" data-filter="app" aria-pressed="false">Android APP</button><button type="button" data-filter="fullstack" aria-pressed="false">前端 + 服务端</button><button type="button" data-filter="extension" aria-pressed="false">浏览器插件</button><button type="button" data-filter="hardware" aria-pressed="false">智能硬件</button></div></div>
+      <details class="case-library" id="case-library">
+        <summary><span>完整案例库 <small>共 <span data-project-count>16</span> 个项目</small></span></summary>
+        <div class="work-toolbar">
+          <div class="filters" role="group" aria-label="按项目类型筛选">
+            <button type="button" class="active" data-filter="all" aria-pressed="true">全部项目</button>
+            <button type="button" data-filter="desktop" aria-pressed="false">电脑软件</button>
+            <button type="button" data-filter="web" aria-pressed="false">网页应用</button>
+            <button type="button" data-filter="mini" aria-pressed="false">微信小程序</button>
+            <button type="button" data-filter="app" aria-pressed="false">Android App</button>
+            <button type="button" data-filter="fullstack" aria-pressed="false">前端 + 服务端</button>
+            <button type="button" data-filter="extension" aria-pressed="false">浏览器插件</button>
+            <button type="button" data-filter="hardware" aria-pressed="false">智能硬件</button>
+          </div>
+        </div>
         <div class="project-grid" id="project-grid" aria-live="polite"></div>
         <noscript><p>请启用 JavaScript 查看完整案例与演示。</p></noscript>
       </details>
