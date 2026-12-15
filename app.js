@@ -38,7 +38,9 @@ function renderRecentProjects() {
 
 function renderProjects(category = 'all') {
   const visible = filterProjects(projects, category);
-  grid.innerHTML = visible.map((project,index) => `<article class="project-card${category === 'all' && index < 4 ? ' featured' : ''}"><button type="button" data-project="${escapeHTML(project.id)}" aria-label="查看${escapeHTML(project.title)}案例详情"><div class="project-art ${escapeHTML(project.id)}">${coverMarkup(project)}<span class="art-category">${escapeHTML(project.categoryLabel)}</span><span class="art-badge"><span class="play-icon" aria-hidden="true">${project.video ? '▶' : '↗'}</span>${project.video ? '播放演示' : '查看案例'}</span></div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p>${escapeHTML(project.subtitle)}</p><div class="project-tech">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div></button></article>`).join('');
+  // 宽屏先用双列排大卡片，让剩余案例正好排满三列。
+  const featuredCount = visible.length < 2 ? 0 : [0, 4, 2][visible.length % 3];
+  grid.innerHTML = visible.map((project,index) => `<article class="project-card${index < featuredCount ? ' featured' : ''}"><button type="button" data-project="${escapeHTML(project.id)}" aria-label="查看${escapeHTML(project.title)}案例详情"><div class="project-art ${escapeHTML(project.id)}">${coverMarkup(project)}<span class="art-category">${escapeHTML(project.categoryLabel)}</span><span class="art-badge"><span class="play-icon" aria-hidden="true">${project.video ? '▶' : '↗'}</span>${project.video ? '播放演示' : '查看案例'}</span></div><div class="project-title-row"><h3>${escapeHTML(project.title)}</h3><span class="project-arrow" aria-hidden="true">↗</span></div><p>${escapeHTML(project.subtitle)}</p><div class="project-tech">${project.tech.map(tag=>`<span>${escapeHTML(tag)}</span>`).join('')}</div></button></article>`).join('');
   grid.querySelectorAll('img').forEach(img => img.addEventListener('error', () => {
     const art = img.closest('.project-art');
     if (art) {

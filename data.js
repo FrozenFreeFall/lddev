@@ -8,6 +8,27 @@ export const site = {
 
 export const projects = [
   {
+    "id": "lumacut",
+    "recent": true,
+    "category": "desktop",
+    "categoryLabel": "桌面软件 · 视频剪辑",
+    "title": "LumaCut 轻剪",
+    "subtitle": "裁剪视频、添加字幕，导出 MP4。",
+    "description": "LumaCut 轻剪是一款 Windows 中文视频剪辑器。把几段视频拖入时间线，调整顺序，剪掉多余的画面，再为每段设置播放速度、原声音量和字幕。剪辑时可以随时预览成片效果。",
+    "tech": ["Windows", "C++17", "Qt 6", "FFmpeg"],
+    "link": { "url": "https://github.com/FrozenFreeFall/LumaCut", "label": "在 GitHub 查看 LumaCut" },
+    "cover": "assets/cases/lumacut-windows.png",
+    "images": ["assets/cases/lumacut-windows.png"],
+    "captions": ["视频预览、片段属性与剪辑时间线"],
+    "galleryNote": "LumaCut 轻剪 Windows 版截图",
+    "features": [
+      { "title": "精确裁剪", "text": "拖动片段两端裁剪，或直接输入起止时间。删掉多余片段后，主轨上的前后两段会自动接起来。" },
+      { "title": "分段调速与配字幕", "text": "每个片段可单独设置 0.25 到 4 倍速、调整原声音量，并添加一条字幕。" },
+      { "title": "适配不同画幅", "text": "按用途选择横屏、竖屏或方形画布，设置帧率后导出 MP4，分辨率最高可达 3840 × 2160。" }
+    ],
+    "note": "工程文件保存剪辑参数和素材路径。换电脑继续剪辑时，请一并复制原始视频并保留目录结构。"
+  },
+  {
     "id": "moye",
     "recent": true,
     "category": "desktop",

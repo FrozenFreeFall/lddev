@@ -2,6 +2,10 @@
 
 所有输出均为源项目素材或用户提供截图的副本，源项目未修改；JPEG 素材已按展示需要压缩。下列源路径相对于用户提供的对应项目根目录，不作为网页运行依赖。
 
+## LumaCut 轻剪（2026-12-15）
+
+封面和详情共用 [LumaCut 仓库的 Windows 版截图](https://github.com/FrozenFreeFall/LumaCut/blob/main/LumaCut-Windows.png)。原始 PNG 为 1920 × 1200，保存到 `assets/cases/lumacut-windows.png`，展示「色彩练习」素材、片段属性、字幕和剪辑时间线。
+
 ## 最近更新（2026-12-14）
 
 四个案例使用 12 张项目原始 PNG，保留原始尺寸，复制到 `assets/cases/`。每组第一张作为封面。
